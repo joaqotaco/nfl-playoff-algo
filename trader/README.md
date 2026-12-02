@@ -2,7 +2,7 @@
 
 Places the paper-quote rule's orders on Kalshi through the API, once a day at 14:20 UTC,
 after the fair values. Start in the demo environment (mock money), then production
-with about $20.
+with about $20 (raised to $30 on 2026-12-01).
 
 ## What it does
 - **Same rule as paper trading** (`model/paper.py`): one contract, one tick inside the
@@ -20,7 +20,7 @@ with about $20.
 | Limit | Value |
 |---|---|
 | Contracts per order | 1 |
-| Total committed (positions + resting orders) | $20, and never more than the balance |
+| Total committed (positions + resting orders) | $30 (was $20 until 2026-12-01), and never more than the balance |
 | New orders per day | 10, biggest edge first |
 | Orders per team and side per day | 1 |
 | Contracts per team (held + resting, either side) | 3 |
