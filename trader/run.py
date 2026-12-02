@@ -17,7 +17,7 @@ What it does, once a day after the fair values:
 3. Reads the real (production) order books now and applies model/paper.py's quote rule,
    even when sending to demo, so demo tests use realistic prices.
    Skips teams whose next game had no Kalshi line at T (the line rule).
-4. Reads the account and applies the limits: 1 contract per order, $20 committed in total
+4. Reads the account and applies the limits: 1 contract per order, $30 committed in total
    (positions plus resting orders), 10 new orders a day, one order per team and side a day.
    The biggest edges go first.
 5. Places post-only limit orders (never cross, never pay a fee) that Kalshi itself cancels
@@ -46,10 +46,12 @@ from model.paper import BIG_GAP, FAIRVALUE_SUFFIX, QUOTE_DELAY, is_big_gap, quot
 from trader.kalshi import BASE_URLS, Client, Signer
 
 CONTRACTS = 1
-MAX_COMMITTED_DOLLARS = 20.0
+# $20 from 2026-11-16; $30 from 2026-12-01, when $20 was all committed (positions are held to
+# settlement) and the rule's orders stopped. Order size stays 1 contract.
+MAX_COMMITTED_DOLLARS = 30.0
 MAX_NEW_ORDERS_PER_DAY = 10
 # Contracts per team, held plus resting, in either direction (decided 2026-11-15), so the
-# $20 tests the model across teams instead of becoming one repeated bet.
+# money tests the model across teams instead of becoming one repeated bet.
 MAX_CONTRACTS_PER_TEAM = 3
 MAX_FAIRVALUE_AGE = timedelta(hours=3)
 CLIENT_PREFIX = "nflpo"

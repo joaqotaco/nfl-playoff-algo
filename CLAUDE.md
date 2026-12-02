@@ -99,6 +99,11 @@ Agreed (2026-11-04/05):
   deposit only $20. Production approved 2026-11-15 pending the demo-rejection and by-team checks. Post-only orders
   that expire at the next kickoff. Dry run by default; production needs two settings.
   Live on production from 2026-11-16.
+  Cap raised to $30 committed (decided 2026-12-01; $10 more deposited). From Nov 16 committed
+  grew ~$1.33/day (held to settlement, nothing settled yet) and hit $19.99 on Dec 1, when the
+  trader placed 0 of 16 candidates. $30 keeps the rule's 1-contract orders flowing while
+  settlements start freeing capital; order size unchanged. Raise again only if it binds and the
+  measured rate justifies it. Paper quotes are unaffected by the cap.
 - Line rule (decided 2026-11-16): no quote, paper or real, for a team whose next game has no
   Kalshi line (spread strikes or moneyline) at T, e.g. on its bye. The edge is turning current
   lines into playoff odds; without a current line the rating can't have seen news. Trigger:

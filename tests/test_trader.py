@@ -63,9 +63,9 @@ class PlanTests(unittest.TestCase):
         self.assertAlmostEqual(order.cost, 0.41)
 
     def test_total_cap_counts_what_is_already_committed(self):
-        # $19.40 already tied up leaves $0.60: NYG's ask ($0.41) fits, then NO's bid ($0.15)
-        # fits, BUF's bid ($0.95) doesn't.
-        chosen, _ = plan(ROWS, BOOKS, "d", set(), 19.40, 0, 100.0)
+        # $0.60 left under the cap: NYG's ask ($0.41) fits, then NO's bid ($0.15) fits,
+        # BUF's bid ($0.95) doesn't.
+        chosen, _ = plan(ROWS, BOOKS, "d", set(), trader.MAX_COMMITTED_DOLLARS - 0.60, 0, 100.0)
         self.assertEqual([o.team for o in chosen], ["NYG", "NO"])
 
     def test_balance_is_also_a_cap(self):
