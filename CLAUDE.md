@@ -114,6 +114,18 @@ Agreed (2026-11-04/05):
   Known limit: once NE's next line lists, its rating for later weeks is still mostly
   pre-injury (the new line gets ~1/3 of the weight), so the stale edge can come back.
 
+- Final test, pre-registered 2026-12-02 (with ~5 weeks of the season left; fixed so the writeup
+  can't pick a favorable cut later). Measured once every KXNFLPLAYOFF-27 contract has settled.
+  Primary: settlement markout per contract (payout minus fill price, after fees), paper
+  "quote" fills under the rules in force when each was made; mean over fills, SE clustered by
+  team; two-sided; an edge is claimed only if |mean| > 2 SE. Secondary, always reported
+  whatever they show: the same for "real" fills; the same for "quote" excluding NE (QB injury
+  on Nov 15, not something the model could know); 1h mid markouts on "quote" and "real" fills
+  as the adverse-selection check. Anything else is labelled exploratory.
+  State when registered (paper report, Dec 1, latest mid, team-clustered): quote +5.6c +-3.2
+  (151 fills, 22 teams), real +4.1c +-2.8 (54, 19), taker +4.4c +-3.6; five teams (GB, CAR,
+  TB, CLE, NE) carry it, the other 17 average -1.7c per fill. 1h: quote -0.2c +-0.1, real +0.1c +-0.1.
+
 Open decisions:
 - Temporary effects (QB out 2 weeks, weather, Week 18 rested starters) must not leak into
   later weeks. Now relevant for injuries: the line rule only covers a team's bye week.
